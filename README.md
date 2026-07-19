@@ -256,23 +256,7 @@ The Admin Dashboard provides:
 
 ---
 
-# 📷 Screenshots
 
-> *(Add screenshots after uploading your project images.)*
-
-| Home | Dashboard |
-|------|-----------|
-| ![](screenshots/home.png) | ![](screenshots/dashboard.png) |
-
-| Services | Booking |
-|----------|---------|
-| ![](screenshots/services.png) | ![](screenshots/booking.png) |
-
-| Admin Dashboard | Reviews |
-|----------------|----------|
-| ![](screenshots/admin.png) | ![](screenshots/review.png) |
-
----
 
 # ⚙ Installation
 
@@ -397,8 +381,6 @@ git push origin feature/NewFeature
 # 👩‍💻 Developed By
 
 ## **Gauranshi Srivastava**
-
-🎓 B.Tech Computer Science Engineering
 
 💻 Full Stack Developer
 
