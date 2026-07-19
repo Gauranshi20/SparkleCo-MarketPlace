@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - SparkleCo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard"><i class="fas fa-tools"></i> SparkleCo</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/services"><i class="fas fa-list"></i> All Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/services/create"><i class="fas fa-plus"></i> Add Service</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown"><i class="fas fa-user"></i> <%= userName %></a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/dashboard/profile"><i class="fas fa-user-edit"></i> Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="card-title"><i class="fas fa-edit"></i> Edit Service</h2>
+                        
+                        <% if (error) { %>
+                        <div class="alert alert-danger"><i class="fas fa-exclamation-triangle"></i> <%= error %></div>
+                        <% } %>
+
+                        <form action="/services/<%= service._id %>/edit" method="POST" enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="title" class="form-label"><i class="fas fa-heading"></i> Service Title *</label>
+                                        <input type="text" class="form-control" id="title" name="title" value="<%= service.title %>" required readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    
+                                    <div class="mb-3">
+                                        <label for="category" class="form-label">
+                                            <i class="fas fa-tag"></i> Category *
+                                        </label>
+                                        <input type="text" class="form-control" id="category" name="category"
+                                               value="<%= service.category %>"
+                                               placeholder="e.g., Cleaning, Plumbing, Tutoring" required readonly>
+                                        <div class="form-text">What type of service do you provide?</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label"><i class="fas fa-align-left"></i> Description *</label>
+                                <textarea class="form-control" id="description" name="description" rows="4" required><%= service.description %></textarea>
+                            </div>
+
+                           
+                            <div class="mb-3">
+                                <label for="photo" class="form-label">
+                                    <i class="fas fa-camera"></i> Service Photo
+                                </label>
+                                <% if (service.photo) { %>
+                                <div class="mb-2">
+                                    <img src="<%= service.photo %>" alt="Current service photo"
+                                         class="img-thumbnail" style="max-width: 200px; max-height: 150px;">
+                                    <div class="form-text text-muted">Current photo</div>
+                                </div>
+                                <% } %>
+                                <input type="file" class="form-control" id="photo" name="photo"
+                                       accept="image/*">
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle"></i> Upload a new photo to replace the current one.
+                                    Supported formats: JPG, PNG, GIF (Max 5MB)
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="price" class="form-label"><i class="fas fa-rupee-sign"></i> Price *</label>
+                                        <input type="number" class="form-control" id="price" name="price" min="0" step="0.01" value="<%= service.price %>" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="priceType" class="form-label"><i class="fas fa-clock"></i> Price Type</label>
+                                        <select class="form-select" id="priceType" name="priceType">
+                                            <option value="fixed" <%= service.priceType === 'fixed' ? 'selected' : '' %>>Fixed Price</option>
+                                            <option value="per_hour" <%= service.priceType === 'per_hour' ? 'selected' : '' %>>Per Hour</option>
+                                            <option value="per_day" <%= service.priceType === 'per_day' ? 'selected' : '' %>>Per Day</option>
+                                            <option value="per_project" <%= service.priceType === 'per_project' ? 'selected' : '' %>>Per Project</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="location" class="form-label"><i class="fas fa-map-marker-alt"></i> Location *</label>
+                                        <input type="text" class="form-control" id="location" name="location" value="<%= service.location %>" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="status" class="form-label">Availability</label>
+                                        <select class="form-select" id="status" name="status">
+                                            <option value="available" <%= service.status === 'available' ? 'selected' : '' %>>Available</option>
+                                            <option value="busy" <%= service.status === 'busy' ? 'selected' : '' %>>Busy</option>
+                                            <option value="unavailable" <%= service.status === 'unavailable' ? 'selected' : '' %>>Unavailable</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="contactPhone" class="form-label"><i class="fas fa-phone"></i> Contact Phone</label>
+                                        <input type="tel" class="form-control" id="contactPhone" name="contactPhone" value="<%= service.contactPhone || '' %>">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="contactEmail" class="form-label"><i class="fas fa-envelope"></i> Contact Email</label>
+                                        <input type="email" class="form-control" id="contactEmail" name="contactEmail" value="<%= service.contactEmail || '' %>" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="experience" class="form-label"><i class="fas fa-star"></i> Experience/Additional Info</label>
+                                <textarea class="form-control" id="experience" name="experience" rows="3"><%= service.experience || '' %></textarea>
+                            </div>
+
+                            <hr class="my-4">
+                            <h4 class="mb-3"><i class="fas fa-calendar-alt"></i> Availability Settings</h4>
+
+                            <div class="mb-3">
+                                <label class="form-label"><i class="fas fa-calendar-week"></i> Working Days</label>
+                                <div class="row">
+                                    <% ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].forEach(day => { %>
+                                        <div class="col-md-4 col-sm-6">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="workingDays" value="<%= day %>" id="day_<%= day %>"
+                                                    <%= (service.availability && service.availability.workingDays && service.availability.workingDays.includes(day)) ? 'checked' : 'checked' %>>
+                                                <label class="form-check-label" for="day_<%= day %>"><%= day %></label>
+                                            </div>
+                                        </div>
+                                    <% }) %>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="startTime" class="form-label"><i class="fas fa-clock"></i> Start Time</label>
+                                        <input type="time" class="form-control" id="startTime" name="startTime" 
+                                            value="<%= (service.availability && service.availability.startTime) ? service.availability.startTime : '09:00' %>" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="endTime" class="form-label"><i class="fas fa-clock"></i> End Time</label>
+                                        <input type="time" class="form-control" id="endTime" name="endTime" 
+                                            value="<%= (service.availability && service.availability.endTime) ? service.availability.endTime : '17:00' %>" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="slotDuration" class="form-label"><i class="fas fa-hourglass-half"></i> Slot Duration</label>
+                                        <select class="form-select" id="slotDuration" name="slotDuration" required>
+                                            <option value="30" <%= (service.availability && service.availability.slotDuration === 30) ? 'selected' : '' %>>30 minutes</option>
+                                            <option value="60" <%= (service.availability && service.availability.slotDuration === 60) ? 'selected' : 'selected' %>>60 minutes</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="holidays" class="form-label"><i class="fas fa-ban"></i> Holidays (Unavailable Dates)</label>
+                                <input type="text" class="form-control" id="holidays" name="holidays" 
+                                    placeholder="Select holidays" 
+                                    value="<%= (service.availability && service.availability.holidays) ? service.availability.holidays.map(h => new Date(h).toISOString().split('T')[0]).join(', ') : '' %>">
+                                <div class="form-text">Enter dates in YYYY-MM-DD format, separated by commas (e.g., 2025-12-25, 2026-01-01)</div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a href="/services/<%= service._id %>" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Update Service
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2026 Service Marketplace. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

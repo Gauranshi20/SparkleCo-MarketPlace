@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - SparkleCo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard"><i class="fas fa-tools"></i> SparkleCo</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/services"><i class="fas fa-list"></i> All Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/bookings"><i class="fas fa-calendar"></i> My Bookings</a></li>
+
+                    <% if (user.userType === 'service_provider') { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/services/create">
+                                <i class="fas fa-plus"></i> Add Service
+                            </a>
+                        </li>
+                    <% } %>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <%= user.name %>
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/dashboard/profile"><i class="fas fa-user-edit"></i> Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/auth/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+
+        <h1><i class="fas fa-calendar"></i> My Bookings</h1>
+
+        <% if (user.userType === 'customer') { %>
+            <p class="text-muted">View and manage your service bookings</p>
+        <% } else { %>
+            <p class="text-muted">Manage booking requests from customers</p>
+        <% } %>
+
+        <% if (bookings.length > 0) { %>
+
+        <div class="row">
+
+            <% bookings.forEach(booking => { %>
+
+            <div class="col-md-6 col-lg-4 mb-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="card-title">
+                                <%= booking.service?.title || 'Service Booking' %>
+                            </h5>
+
+                            <span class="badge <%= booking.getStatusBadgeClass() %>">
+                                <%= booking.status %>
+                            </span>
+                        </div>
+
+                        <% if (user.userType === 'customer') { %>
+
+                            <p><strong>Provider:</strong> <%= booking.serviceProvider?.name || 'N/A' %></p>
+
+                        <% } else { %>
+
+                            <p><strong>Customer:</strong> <%= booking.customer?.name || 'N/A' %></p>
+                            <p><strong>Email:</strong> <%= booking.customer?.email || 'N/A' %></p>
+
+                        <% } %>
+
+                        <p><strong>Date:</strong> <%= booking.getFormattedDate() %></p>
+
+                        <p><strong>Time:</strong> <%= booking.timeSlot %></p>
+
+                        <p>
+                            <strong>
+                                <%= user.userType === 'customer' ? 'Service Address' : 'Customer Address' %>:
+                            </strong>
+
+                            <%= booking.customerAddress %>
+                        </p>
+
+                        <% if (booking.requirements) { %>
+
+                            <p>
+                                <strong>Requirements:</strong>
+                                <%= booking.requirements %>
+                            </p>
+
+                        <% } %>
+
+                        <% if (booking.providerNotes && user.userType === 'customer') { %>
+
+                            <div class="alert alert-info">
+                                <strong>Provider Note:</strong>
+                                <%= booking.providerNotes %>
+                            </div>
+
+                        <% } %>
+
+                        <small class="text-muted">
+                            Booked on <%= new Date(booking.createdAt).toLocaleDateString() %>
+                        </small>
+
+                        <div class="mt-3">
+
+                            <a href="/bookings/<%= booking._id %>" class="btn btn-sm btn-primary">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>
+
+                            <% if (user.userType === 'customer') { %>
+
+                                <a href="tel:<%= booking.serviceProvider?.phone %>" class="btn btn-sm btn-success">
+                                    <i class="fas fa-phone"></i> Call Provider
+                                </a>
+
+                                <% if (booking.status === 'Completed') { %>
+
+                                    <a href="/reviews/create/<%= booking._id %>" class="btn btn-sm btn-warning mt-2">
+                                        ⭐ Leave Review
+                                    </a>
+
+                                <% } %>
+
+                            <% } else { %>
+
+                                <% if (booking.customerPhone) { %>
+
+                                    <a href="tel:<%= booking.customerPhone %>" class="btn btn-outline-success btn-sm mt-2">
+                                        <i class="fas fa-phone"></i> Call Customer
+                                    </a>
+
+                                <% } %>
+
+                                <% if (booking.customerEmail) { %>
+
+                                    <a href="mailto:<%= booking.customerEmail %>" class="btn btn-outline-primary btn-sm mt-2">
+                                        <i class="fas fa-envelope"></i> Email
+                                    </a>
+
+                                <% } %>
+
+                            <% } %>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <% }); %>
+
+        </div>
+
+        <% } else { %>
+
+        <div class="alert alert-info text-center">
+
+            <h4><i class="fas fa-info-circle"></i> No bookings yet.</h4>
+
+            <% if (user.userType === 'customer') { %>
+
+                <p>Browse services to start booking!</p>
+
+                <a href="/services" class="btn btn-primary">
+                    <i class="fas fa-list"></i> Browse Services
+                </a>
+
+            <% } else { %>
+
+                <p>You'll see booking requests here once customers book your services.</p>
+
+            <% } %>
+
+        </div>
+
+        <% } %>
+
+    </div>
+
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+        <p>&copy; 2025 Service Marketplace. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

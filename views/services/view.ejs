@@ -1,0 +1,926 @@
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= service.title %> - SparkleCo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+
+<body style="background:#f4f7fb;">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/dashboard">
+            <i class="fas fa-tools me-2"></i>
+            SparkleCo
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/services">
+                        Services
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/bookings">
+                        My Bookings
+                    </a>
+                </li>
+
+                <% if(userType === 'service_provider'){ %>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/services/create">
+                        Add Service
+                    </a>
+                </li>
+
+                <% } %>
+
+            </ul>
+
+            <ul class="navbar-nav">
+
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+
+                        <i class="fas fa-user-circle me-2"></i>
+
+                        <%= user.name %>
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+
+                            <a class="dropdown-item" href="/dashboard/profile">
+                                <i class="fas fa-user me-2"></i>
+                                Profile
+                            </a>
+
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+
+                            <a class="dropdown-item" href="/auth/logout">
+                                <i class="fas fa-sign-out-alt me-2"></i>
+                                Logout
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
+
+<div class="container py-5">
+
+<div class="row">
+
+<div class="col-lg-8">
+
+<div class="card border-0 shadow-sm mb-4">
+
+<div class="card-body">
+
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+
+<div>
+
+<h2 class="fw-bold mb-2">
+
+<%= service.title %>
+
+</h2>
+
+<p class="text-muted mb-0">
+
+by <strong><%= service.providerName %></strong>
+
+</p>
+
+</div>
+
+<span class="badge bg-<%= service.status==='available'?'success':service.status==='busy'?'warning':'danger' %> fs-6">
+
+<%= service.status.charAt(0).toUpperCase()+service.status.slice(1) %>
+
+</span>
+
+</div>
+
+<% if(service.photo){ %>
+
+<div class="text-center mb-4">
+
+<img
+    src="<%= service.photo %>"
+    alt="<%= service.title %>"
+    class="img-fluid rounded shadow"
+    style="width:100%;max-height:420px;object-fit:cover;"
+>
+
+</div>
+
+<% } %>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<p>
+
+<strong>Category:</strong>
+
+<%= service.category %>
+
+</p>
+
+<p>
+
+<strong>Location:</strong>
+
+<%= service.location %>
+
+</p>
+
+<p>
+
+<strong>Posted:</strong>
+
+<%= new Date(service.createdAt).toLocaleDateString('en-IN') %>
+
+</p>
+
+</div>
+
+<div class="col-md-6">
+
+<p>
+
+<strong>Price:</strong>
+
+<% if(service.priceType==='negotiable'){ %>
+
+Negotiable
+
+<% } else { %>
+
+₹<%= service.price %><%= service.priceType==='hourly'?'/hour':'' %>
+
+<% } %>
+
+</p>
+
+<p>
+
+<strong>Status:</strong>
+
+<%= service.status.charAt(0).toUpperCase()+service.status.slice(1) %>
+
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+<h5 class="fw-bold mb-3">
+
+Description
+
+</h5>
+
+<p class="text-secondary lh-lg">
+
+<%= service.description %>
+
+</p>
+
+<% if(service.experience){ %>
+
+<hr>
+
+<h5 class="fw-bold mb-3">
+
+Experience
+
+</h5>
+
+<p class="text-secondary lh-lg">
+
+<%= service.experience %>
+
+</p>
+
+<% } %>
+
+<% if(service.averageRating>0){ %>
+
+<div class="card bg-light border-0 mt-4 mb-4">
+
+<div class="card-body d-flex justify-content-between align-items-center">
+
+<div>
+
+<h3 class="mb-1">
+
+⭐ <%= service.averageRating.toFixed(1) %>
+
+</h3>
+
+<small class="text-muted">
+
+Based on <%= service.totalReviews %> reviews
+
+</small>
+
+</div>
+
+<div class="text-warning fs-4">
+
+<% for(let i=1;i<=5;i++){ %>
+
+<i class="<%= i<=Math.round(service.averageRating)?'fas':'far' %> fa-star"></i>
+
+<% } %>
+
+</div>
+
+</div>
+
+</div>
+
+<% } %>
+
+<!-- Reviews Section -->
+
+<div class="mt-5">
+
+    <h4 class="mb-4">
+        <i class="fas fa-star text-warning me-2"></i>
+        Customer Reviews
+        (<%= reviews ? reviews.length : 0 %>)
+    </h4>
+
+    <% if(reviews && reviews.length > 0){ %>
+
+    <div class="d-flex flex-column gap-4">
+
+        <% reviews.forEach(review => { %>
+
+        <div
+            class="card border-0 shadow-sm"
+            id="review-card-<%= review._id %>"
+        >
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+
+                    <div>
+
+                        <h6 class="fw-bold mb-1">
+
+                            <%= review.customerName %>
+
+                        </h6>
+
+                        <span class="badge bg-success">
+
+                            <i class="fas fa-check-circle me-1"></i>
+
+                            Verified Booking
+
+                        </span>
+
+                    </div>
+
+                    <div class="text-end">
+
+                        <div class="text-warning mb-1">
+
+                            <% for(let i=1;i<=5;i++){ %>
+
+                                <i class="<%= i<=review.rating ? 'fas' : 'far' %> fa-star"></i>
+
+                            <% } %>
+
+                        </div>
+
+                        <small class="text-muted">
+
+                            <%= new Date(review.createdAt).toLocaleDateString('en-IN') %>
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <p
+                    class="text-secondary mb-3"
+                    id="review-comment-<%= review._id %>"
+                >
+
+                    <%= review.comment %>
+
+                </p>
+
+                <!-- Edit Review -->
+
+                <form
+                    id="edit-form-<%= review._id %>"
+                    class="d-none edit-review-form"
+                    data-review-id="<%= review._id %>"
+                >
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Rating
+
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="edit-rating-<%= review._id %>"
+                        >
+
+                            <% for(let i=5;i>=1;i--){ %>
+
+                            <option
+                                value="<%= i %>"
+                                <%= review.rating===i ? 'selected' : '' %>
+                            >
+
+                                <%= i %> Star<%= i>1?'s':'' %>
+
+                            </option>
+
+                            <% } %>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+
+                            Review
+
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            rows="4"
+                            id="edit-comment-<%= review._id %>"
+                            required
+                        ><%= review.comment %></textarea>
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-sm"
+                        >
+
+                            Save Changes
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary btn-sm"
+                            onclick="toggleEditReview('<%= review._id %>')"
+                        >
+
+                            Cancel
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap mt-3">
+
+                    <button
+                        class="btn btn-light btn-sm helpful-btn <%= review.helpfulBy && review.helpfulBy.includes(user._id) ? 'text-primary' : '' %>"
+                        onclick="toggleHelpful('<%= review._id %>')"
+                    >
+
+                        <i class="far fa-thumbs-up me-1"></i>
+
+                        Helpful
+
+                        (<span id="helpful-count-<%= review._id %>">
+
+                            <%= review.helpfulBy ? review.helpfulBy.length : 0 %>
+
+                        </span>)
+
+                    </button>
+
+                    <% if(user && review.customer && review.customer._id.toString()===user._id.toString()){ %>
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            class="btn btn-outline-warning btn-sm"
+                            onclick="toggleEditReview('<%= review._id %>')"
+                        >
+
+                            <i class="fas fa-edit me-1"></i>
+
+                            Edit
+
+                        </button>
+
+                        <button
+                            class="btn btn-outline-danger btn-sm"
+                            onclick="deleteReview('<%= review._id %>')"
+                        >
+
+                            <i class="fas fa-trash me-1"></i>
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <% }) %>
+
+    </div>
+
+    <% } else { %>
+
+    <div class="card border-0 bg-light">
+
+        <div class="card-body text-center py-5">
+
+            <i class="fas fa-comment-slash fa-3x text-muted mb-3"></i>
+
+            <h5>
+
+                No Reviews Yet
+
+            </h5>
+
+            <p class="text-muted mb-0">
+
+                Be the first customer to review this service.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <% } %>
+
+</div>
+<div class="col-md-4">
+
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4 class="fw-bold mb-4">
+
+                Service Provider
+
+            </h4>
+
+            <div class="text-center mb-4">
+
+                <div class="display-4 text-primary">
+
+                    <i class="fas fa-user-circle"></i>
+
+                </div>
+
+                <h5 class="fw-bold mt-3">
+
+                    <%= service.providerName %>
+
+                </h5>
+
+            </div>
+
+            <hr>
+
+            <p>
+
+                <i class="fas fa-location-dot text-danger me-2"></i>
+
+                <strong>Location:</strong>
+
+                <%= service.location %>
+
+            </p>
+
+            <% if(service.contactPhone){ %>
+
+            <p>
+
+                <i class="fas fa-phone text-success me-2"></i>
+
+                <strong>Phone:</strong>
+
+                <%= service.contactPhone %>
+
+            </p>
+
+            <% } %>
+
+            <p>
+
+                <i class="fas fa-layer-group text-primary me-2"></i>
+
+                <strong>Category:</strong>
+
+                <%= service.category %>
+
+            </p>
+
+            <hr>
+
+            <% if(userType === 'customer'){ %>
+
+            <a
+                href="/bookings/create?service=<%= service._id %>"
+                class="btn btn-primary w-100 mb-3"
+            >
+
+                <i class="fas fa-calendar-check me-2"></i>
+
+                Book This Service
+
+            </a>
+
+            <% } %>
+
+            <% if(userType === 'service_provider' && service.createdBy._id.toString()===user._id.toString()){ %>
+
+            <a
+                href="/services/<%= service._id %>/edit"
+                class="btn btn-warning w-100 mb-3"
+            >
+
+                <i class="fas fa-edit me-2"></i>
+
+                Edit Service
+
+            </a>
+
+            <form
+                action="/services/<%= service._id %>/delete"
+                method="POST"
+            >
+
+                <button
+                    type="submit"
+                    class="btn btn-danger w-100"
+                    onclick="return confirm('Delete this service?')"
+                >
+
+                    <i class="fas fa-trash me-2"></i>
+
+                    Delete Service
+
+                </button>
+
+            </form>
+
+            <% } %>
+
+            <a
+                href="/services"
+                class="btn btn-outline-secondary w-100 mt-3"
+            >
+
+                <i class="fas fa-arrow-left me-2"></i>
+
+                Back to Services
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer class="bg-dark text-white py-4 mt-5">
+
+    <div class="container text-center">
+
+        <h5 class="fw-bold">
+
+            SparkleCo
+
+        </h5>
+
+        <p class="mb-1">
+
+            Connecting Customers with Trusted Professionals
+
+        </p>
+
+        <small>
+
+            © <%= new Date().getFullYear() %> SparkleCo. All Rights Reserved.
+
+        </small>
+
+    </div>
+
+</footer>
+            <div class="col-md-4">
+
+                <div class="card border-0 shadow-sm sticky-top" style="top:20px;">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold mb-3">
+                            <i class="fas fa-user-tie text-primary me-2"></i>
+                            Service Provider
+                        </h5>
+
+                        <p>
+                            <strong>Name:</strong>
+                            <%= service.providerName %>
+                        </p>
+
+                        <% if(service.contactPhone){ %>
+                        <p>
+                            <strong>Phone:</strong>
+                            <%= service.contactPhone %>
+                        </p>
+                        <% } %>
+
+                        <hr>
+
+                        <% if(userType === 'customer'){ %>
+
+                            <a href="/bookings/create?service=<%= service._id %>"
+                               class="btn btn-primary w-100 mb-2">
+
+                                <i class="fas fa-calendar-check me-2"></i>
+                                Book This Service
+
+                            </a>
+
+                        <% } %>
+
+                        <% if(
+                            userType === 'service_provider' &&
+                            service.createdBy &&
+                            service.createdBy._id.toString() === user._id.toString()
+                        ){ %>
+
+                            <a href="/services/<%= service._id %>/edit"
+                               class="btn btn-warning w-100 mb-2">
+
+                                <i class="fas fa-edit me-2"></i>
+                                Edit Service
+
+                            </a>
+
+                            <form
+                                action="/services/<%= service._id %>/delete"
+                                method="POST">
+
+                                <button
+                                    class="btn btn-danger w-100"
+                                    onclick="return confirm('Delete this service permanently?')">
+
+                                    <i class="fas fa-trash me-2"></i>
+                                    Delete Service
+
+                                </button>
+
+                            </form>
+
+                        <% } %>
+
+                        <hr>
+
+                        <a href="/services"
+                           class="btn btn-outline-secondary w-100">
+
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Back to Services
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+
+        <div class="container text-center">
+
+            <h5 class="fw-bold mb-2">
+                SparkleCo
+            </h5>
+
+            <p class="mb-1">
+                Connecting Customers with Trusted Professionals
+            </p>
+
+            <small class="text-light">
+                © <%= new Date().getFullYear() %> SparkleCo. All Rights Reserved.
+            </small>
+
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        function toggleEditReview(reviewId) {
+
+            const comment =
+                document.getElementById(`review-comment-${reviewId}`);
+
+            const form =
+                document.getElementById(`edit-form-${reviewId}`);
+
+            comment.classList.toggle("d-none");
+            form.classList.toggle("d-none");
+        }
+
+        async function toggleHelpful(reviewId){
+
+            try{
+
+                const response = await fetch(
+                    `/reviews/${reviewId}/helpful`,
+                    { method:"POST" }
+                );
+
+                const data = await response.json();
+
+                if(data.success){
+
+                    document.getElementById(
+                        `helpful-count-${reviewId}`
+                    ).textContent = data.helpfulCount;
+
+                    location.reload();
+
+                }
+
+            }catch(err){
+
+                console.error(err);
+
+            }
+
+        }
+
+        async function deleteReview(reviewId){
+
+            if(!confirm("Delete your review?")) return;
+
+            try{
+
+                const response = await fetch(
+                    `/reviews/${reviewId}`,
+                    { method:"DELETE" }
+                );
+
+                const data = await response.json();
+
+                if(data.success){
+
+                    location.reload();
+
+                }
+
+            }catch(err){
+
+                console.error(err);
+
+            }
+
+        }
+
+        document.querySelectorAll(".edit-review-form")
+        .forEach(form=>{
+
+            form.addEventListener("submit",async e=>{
+
+                e.preventDefault();
+
+                const id=form.dataset.reviewId;
+
+                const rating=document.getElementById(
+                    `edit-rating-${id}`
+                ).value;
+
+                const comment=document.getElementById(
+                    `edit-comment-${id}`
+                ).value;
+
+                const response=await fetch(`/reviews/${id}`,{
+
+                    method:"PUT",
+
+                    headers:{
+                        "Content-Type":"application/json"
+                    },
+
+                    body:JSON.stringify({
+                        rating,
+                        comment
+                    })
+
+                });
+
+                const data=await response.json();
+
+                if(data.success){
+
+                    location.reload();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

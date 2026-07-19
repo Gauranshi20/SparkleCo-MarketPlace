@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - SparkleCo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+   
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard">
+                <i class="fas fa-tools"></i>SparkleCo
+            </a>
+            <div class="collapse navbar-collapse">
+               
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/services">
+                            <i class="fas fa-list"></i> All Services
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/bookings">
+                            <i class="fas fa-calendar"></i> My Bookings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/services/create">
+                            <i class="fas fa-plus"></i> Add Service
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> <%= userName %>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/dashboard/profile">
+                                <i class="fas fa-user-edit"></i> Profile
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/auth/logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="card-title"><i class="fas fa-plus"></i> Create New Service</h2>
+                        
+                        <% if (error) { %>
+                        <div class="alert alert-danger"><i class="fas fa-exclamation-triangle"></i> <%= error %></div>
+                        <% } %>
+
+                        <form action="/services/create" method="POST" enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="title" class="form-label">
+                                            <i class="fas fa-heading"></i> Service Title *
+                                        </label>
+                                        <input type="text" class="form-control" id="title" name="title"
+                                               value="<%= formData.title || '' %>"
+                                               placeholder="e.g., Professional House Cleaning" required>
+                                        <div class="form-text">Give your service a clear, descriptive name</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="category" class="form-label">
+                                            <i class="fas fa-tag"></i> Category *
+                                        </label>
+                                        <input type="text" class="form-control" id="category" name="category"
+                                               value="<%= formData.category || '' %>"
+                                               placeholder="e.g., Cleaning, Plumbing, Tutoring" required>
+                                        <div class="form-text">What type of service do you provide?</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">
+                                    <i class="fas fa-align-left"></i> Description *
+                                </label>
+                                <textarea class="form-control" id="description" name="description" rows="4"
+                                          placeholder="Describe your service in detail. What do you offer? What makes you special?"
+                                          required><%= formData.description || '' %></textarea>
+                                <div class="form-text">Provide a detailed description of your service</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="photo" class="form-label">
+                                    <i class="fas fa-camera"></i> Service Photo (Optional)
+                                </label>
+                                <input type="file" class="form-control" id="photo" name="photo"
+                                       accept="image/*">
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle"></i> Upload a photo of your service or work samples.
+                                    Supported formats: Only Image (Max 5MB)
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="price" class="form-label">
+                                            <i class="fas fa-rupee-sign"></i> Price *
+                                        </label>
+                                        <input type="number" class="form-control" id="price" name="price"
+                                               min="0" step="0.01" value="<%= formData.price || '' %>"
+                                               placeholder="500" required>
+                                        <div class="form-text">Enter your service price in rupees</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="priceType" class="form-label">
+                                            <i class="fas fa-clock"></i> Price Type
+                                        </label>
+                                        <select class="form-select" id="priceType" name="priceType">
+                                            <option value="fixed" <%= formData.priceType === 'fixed' ? 'selected' : '' %>>
+                                                Fixed Price
+                                            </option>
+                                            <option value="hourly" <%= formData.priceType === 'hourly' ? 'selected' : '' %>>
+                                                Per Hour
+                                            </option>
+                                            <option value="negotiable" <%= formData.priceType === 'negotiable' ? 'selected' : '' %>>
+                                                Negotiable
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="location" class="form-label">
+                                            <i class="fas fa-map-marker-alt"></i> Location *
+                                        </label>
+                                        <input type="text" class="form-control" id="location" name="location"
+                                               value="<%= formData.location || '' %>"
+                                               placeholder="e.g., Mumbai, Delhi, Bangalore" required>
+                                        <div class="form-text">Where do you provide your service?</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="contactPhone" class="form-label">
+                                            <i class="fas fa-phone"></i> Contact Phone
+                                        </label>
+                                        <input type="tel" class="form-control" id="contactPhone" name="contactPhone"
+                                               value="<%= formData.contactPhone || '' %>"
+                                               placeholder="987654XXXX">
+                                        <div class="form-text">Phone number for customers to contact you</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="status" class="form-label">Availability</label>
+                                        <select class="form-select" id="status" name="status">
+                                            <option value="available" <%= formData.status === 'available' ? 'selected' : '' %>>Available</option>
+                                            <option value="busy" <%= formData.status === 'busy' ? 'selected' : '' %>>Busy</option>
+                                            <option value="unavailable" <%= formData.status === 'unavailable' ? 'selected' : '' %>>Unavailable</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="experience" class="form-label">
+                                    <i class="fas fa-star"></i> Experience/Additional Info (Optional)
+                                </label>
+                                <textarea class="form-control" id="experience" name="experience" rows="3"
+                                          placeholder="Tell customers about your experience, qualifications, or any special offers..."><%= formData.experience || '' %></textarea>
+                                <div class="form-text">Share your experience or any additional information</div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a href="/services" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Create Service
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

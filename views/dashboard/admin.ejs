@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= title %> - SparkleCo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+
+        <a class="navbar-brand" href="/dashboard">
+            <i class="fas fa-tools"></i>
+            SparkleCo
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarContent">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/dashboard/admin">
+                        <i class="fas fa-chart-line"></i>
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/services">
+                        <i class="fas fa-tools"></i>
+                        Services
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/bookings">
+                        <i class="fas fa-calendar-check"></i>
+                        Bookings
+                    </a>
+                </li>
+
+            </ul>
+
+            <ul class="navbar-nav">
+
+                <li class="nav-item dropdown">
+
+                    <a
+                        class="nav-link dropdown-toggle"
+                        href="#"
+                        data-bs-toggle="dropdown">
+
+                        <i class="fas fa-user-shield"></i>
+                        <%= user.name %>
+
+                    </a>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" href="/dashboard/profile">
+                                <i class="fas fa-user"></i>
+                                Profile
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <a class="dropdown-item text-danger" href="/auth/logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-5">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+
+                <i class="fas fa-user-shield text-primary"></i>
+
+                Admin Dashboard
+
+            </h2>
+
+            <p class="text-muted mb-0">
+                Platform overview, revenue insights and marketplace performance.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- KPI CARDS -->
+
+    <div class="row g-4 mb-5">
+
+        <!-- Revenue -->
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted text-uppercase">
+                            Revenue
+                        </small>
+
+                        <h3 class="fw-bold text-success mt-2">
+
+                            ₹<%= metrics.revenue.toLocaleString() %>
+
+                        </h3>
+
+                        <small class="text-muted">
+                            Total earnings
+                        </small>
+
+                    </div>
+
+                    <div class="fs-2 text-success">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Users -->
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted text-uppercase">
+                            Users
+                        </small>
+
+                        <h3 class="fw-bold text-info mt-2">
+
+                            <%= metrics.totalUsers + metrics.totalProviders %>
+
+                        </h3>
+
+                        <small class="text-muted">
+
+                            <%= metrics.totalUsers %> Customers •
+                            <%= metrics.totalProviders %> Providers
+
+                        </small>
+
+                    </div>
+
+                    <div class="fs-2 text-info">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bookings -->
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted text-uppercase">
+                            Bookings
+                        </small>
+
+                        <h3 class="fw-bold text-warning mt-2">
+
+                            <%= metrics.completedBookings + metrics.pendingBookings %>
+
+                        </h3>
+
+                        <small class="text-muted">
+
+                            Today :
+                            <%= metrics.todayBookings %>
+
+                        </small>
+
+                    </div>
+
+                    <div class="fs-2 text-warning">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Performance -->
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <small class="text-muted text-uppercase">
+                            Performance
+                        </small>
+
+                        <div class="mt-2">
+
+                            <strong class="text-primary">
+
+                                <%= metrics.acceptanceRate %>%
+
+                            </strong>
+
+                            Accepted
+
+                        </div>
+
+                        <div>
+
+                            <strong class="text-success">
+
+                                <%= metrics.completionRate %>%
+
+                            </strong>
+
+                            Completed
+
+                        </div>
+
+                        <small class="text-danger">
+
+                            Cancelled :
+                            <%= metrics.cancellationRate %>%
+
+                        </small>
+
+                    </div>
+
+                    <div class="fs-2 text-primary">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <h5 class="mb-4">
+
+                        <i class="fas fa-chart-bar text-primary"></i>
+
+                        Booking Trends
+
+                    </h5>
+
+                    <div style="height:300px">
+
+                        <canvas id="bookingsChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-body">
+
+                    <h5 class="mb-4">
+
+                        <i class="fas fa-chart-line text-success"></i>
+
+                        Revenue Trends
+
+                    </h5>
+
+                    <div style="height:300px">
+
+                        <canvas id="revenueChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TOP INSIGHTS START -->
+     <div class="row g-4 mb-5">
+
+        <!-- Service Share -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-transparent border-0">
+
+                    <h5 class="mb-0">
+
+                        <i class="fas fa-tags text-primary"></i>
+
+                        Service Share
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <% if (servicesByCategory.length > 0) { %>
+
+                        <div style="height:220px">
+
+                            <canvas id="categoriesChart"></canvas>
+
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="text-center py-5">
+
+                            <i class="fas fa-chart-pie fa-3x text-muted mb-3"></i>
+
+                            <p class="text-muted mb-0">
+                                No category data available.
+                            </p>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Top Rated Providers -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-transparent border-0">
+
+                    <h5 class="mb-0">
+
+                        <i class="fas fa-trophy text-warning"></i>
+
+                        Top Rated Providers
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <% if (topProviders.length > 0) { %>
+
+                        <div class="list-group list-group-flush">
+
+                            <% topProviders.forEach(function(provider){ %>
+
+                                <div class="list-group-item border-0 border-bottom p-3">
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <strong>
+
+                                            <%= provider.name %>
+
+                                        </strong>
+
+                                        <span class="text-warning fw-bold">
+
+                                            <i class="fas fa-star"></i>
+
+                                            <%= (provider.averageRating || 0).toFixed(1) %>
+
+                                        </span>
+
+                                    </div>
+
+                                    <small class="text-muted">
+
+                                        <%= provider.totalReviews || 0 %> Reviews
+
+                                    </small>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="text-center py-5">
+
+                            <i class="fas fa-user-tie fa-3x text-muted mb-3"></i>
+
+                            <p class="text-muted mb-0">
+
+                                No providers found.
+
+                            </p>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Popular Services -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-transparent border-0">
+
+                    <h5 class="mb-0">
+
+                        <i class="fas fa-fire text-danger"></i>
+
+                        Popular Services
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <% if (mostBookedServices.length > 0) { %>
+
+                        <div class="list-group list-group-flush">
+
+                            <% mostBookedServices.forEach(function(item){ %>
+
+                                <div class="list-group-item border-0 border-bottom p-3">
+
+                                    <div class="d-flex justify-content-between align-items-center">
+
+                                        <strong>
+
+                                            <%= item.service?.title || 'Service' %>
+
+                                        </strong>
+
+                                        <span class="badge bg-primary rounded-pill">
+
+                                            <%= item.count %>
+
+                                        </span>
+
+                                    </div>
+
+                                    <small class="text-muted">
+
+                                        by <%= item.service?.providerName || 'Provider' %>
+
+                                    </small>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="text-center py-5">
+
+                            <i class="fas fa-tools fa-3x text-muted mb-3"></i>
+
+                            <p class="text-muted mb-0">
+
+                                No booking data available.
+
+                            </p>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- UPCOMING BOOKINGS + RECENT ACTIVITY START -->
+     <div class="row g-4">
+
+        <!-- Upcoming Bookings -->
+
+        <div class="col-12 col-lg-7">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center">
+
+                    <h5 class="mb-0">
+                        <i class="fas fa-clock text-primary"></i>
+                        Upcoming Bookings
+                    </h5>
+
+                    <span class="badge bg-primary rounded-pill">
+                        <%= upcomingBookingsList.length %> Active
+                    </span>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <% if (upcomingBookingsList.length > 0) { %>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Provider</th>
+                                    <th>Schedule</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <% upcomingBookingsList.forEach(function(booking){ %>
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="fw-semibold">
+
+                                            <%= booking.customerName || 'Customer' %>
+
+                                        </div>
+
+                                        <small class="text-muted">
+
+                                            <%= booking.customerPhone || '-' %>
+
+                                        </small>
+
+                                    </td>
+
+                                    <td>
+
+                                        <%= booking.serviceProvider && booking.serviceProvider.name
+                                            ? booking.serviceProvider.name
+                                            : 'Not Assigned' %>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="fw-semibold">
+
+                                            <%= booking.bookingDate
+                                                ? new Date(booking.bookingDate).toLocaleDateString()
+                                                : '-' %>
+
+                                        </div>
+
+                                        <small class="text-muted">
+
+                                            <%= booking.timeSlot || '-' %>
+
+                                        </small>
+
+                                    </td>
+
+                                    <td>
+
+                                        <%
+                                            let badge = "bg-secondary";
+
+                                            switch (booking.status) {
+
+                                                case "Pending":
+                                                    badge = "bg-warning text-dark";
+                                                    break;
+
+                                                case "Accepted":
+                                                    badge = "bg-info";
+                                                    break;
+
+                                                case "Provider On The Way":
+                                                    badge = "bg-primary";
+                                                    break;
+
+                                                case "Service Started":
+                                                    badge = "bg-primary";
+                                                    break;
+
+                                                case "Completed":
+                                                    badge = "bg-success";
+                                                    break;
+
+                                                case "Cancelled":
+                                                    badge = "bg-danger";
+                                                    break;
+
+                                            }
+                                        %>
+
+                                        <span class="badge <%= badge %>">
+
+                                            <%= booking.status %>
+
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <a
+                                            href="/bookings/<%= booking._id %>"
+                                            class="btn btn-sm btn-outline-primary">
+
+                                            View
+
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                                <% }) %>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <% } else { %>
+
+                    <div class="text-center py-5">
+
+                        <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+
+                        <p class="text-muted mb-0">
+
+                            No upcoming bookings scheduled.
+
+                        </p>
+
+                    </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Recent Activity Starts -->
+          <div class="col-12 col-lg-5">
+
+            <div class="card shadow-sm border-0 h-100">
+
+                <div class="card-header bg-transparent border-0">
+
+                    <h5 class="mb-0">
+
+                        <i class="fas fa-bell text-warning"></i>
+
+                        Recent Platform Activity
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <% if (recentActivityFeed.length > 0) { %>
+
+                        <div class="list-group list-group-flush">
+
+                            <% recentActivityFeed.forEach(function(activity){ %>
+
+                                <div class="list-group-item border-0 border-bottom p-3">
+
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+
+                                        <strong>
+
+                                            <%= activity.serviceTitle || 'Service' %>
+
+                                        </strong>
+
+                                        <small class="text-muted">
+
+                                            <%= activity.updatedAt ? new Date(activity.updatedAt).toLocaleTimeString([], {
+                                                hour: '2-digit',
+                                                minute: '2-digit'
+                                            }) : '' %>
+
+                                        </small>
+
+                                    </div>
+
+                                    <p class="small text-muted mb-2">
+
+                                        Status changed to
+
+                                        <span class="badge
+                                            <%= activity.status === 'Completed'
+                                                ? 'bg-success'
+                                                : activity.status === 'Cancelled'
+                                                ? 'bg-danger'
+                                                : 'bg-primary' %>">
+
+                                            <%= activity.status %>
+
+                                        </span>
+
+                                        for
+
+                                        <strong>
+
+                                            <%= activity.customerName %>
+
+                                        </strong>
+
+                                    </p>
+
+                                    <% if(activity.notes){ %>
+
+                                        <small class="fst-italic text-secondary">
+
+                                            "<%= activity.notes %>"
+
+                                        </small>
+
+                                    <% } %>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="text-center py-5">
+
+                            <i class="fas fa-history fa-3x text-muted mb-3"></i>
+
+                            <p class="text-muted mb-0">
+
+                                No recent activities found.
+
+                            </p>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="bg-dark text-light text-center py-3 mt-5">
+
+    <p class="mb-0">
+
+        &copy; 2025 Service Marketplace. All rights reserved.
+
+    </p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const bookingsCtx = document.getElementById('bookingsChart').getContext('2d');
+
+new Chart(bookingsCtx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: <%- JSON.stringify(monthlyBookingData.map(d => d.month)) %>,
+
+        datasets: [{
+
+            label: 'Bookings',
+
+            data: <%- JSON.stringify(monthlyBookingData.map(d => d.bookings)) %>,
+
+            backgroundColor: 'rgba(79,70,229,0.7)',
+
+            borderColor: 'rgba(79,70,229,1)',
+
+            borderWidth: 1.5,
+
+            borderRadius: 6
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        },
+
+        scales: {
+
+            x: {
+
+                grid: {
+
+                    display: false
+
+                }
+
+            },
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    stepSize: 1
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+
+const gradient = revenueCtx.createLinearGradient(0,0,0,300);
+
+gradient.addColorStop(0,'rgba(16,185,129,0.3)');
+gradient.addColorStop(1,'rgba(16,185,129,0)');
+
+new Chart(revenueCtx,{
+
+    type:'line',
+
+    data:{
+
+        labels:<%- JSON.stringify(monthlyRevenueData.map(d=>d.month)) %>,
+
+        datasets:[{
+
+            label:'Revenue',
+
+            data:<%- JSON.stringify(monthlyRevenueData.map(d=>d.revenue)) %>,
+
+            borderColor:'rgba(16,185,129,1)',
+
+            backgroundColor:gradient,
+
+            fill:true,
+
+            tension:0.4,
+
+            borderWidth:3
+
+        }]
+
+    },
+
+    options:{
+
+        responsive:true,
+
+        maintainAspectRatio:false,
+
+        plugins:{
+
+            legend:{
+
+                display:false
+
+            }
+
+        }
+
+    }
+
+});
+
+<% if (servicesByCategory.length > 0) { %>
+
+const categoryCtx=document.getElementById('categoriesChart').getContext('2d');
+
+new Chart(categoryCtx,{
+
+    type:'doughnut',
+
+    data:{
+
+        labels:<%- JSON.stringify(servicesByCategory.map(c=>c._id)) %>,
+
+        datasets:[{
+
+            data:<%- JSON.stringify(servicesByCategory.map(c=>c.count)) %>,
+
+            backgroundColor:[
+
+                '#4F46E5',
+
+                '#06B6D4',
+
+                '#10B981',
+
+                '#F59E0B',
+
+                '#EF4444'
+
+            ],
+
+            borderWidth:2,
+
+            borderColor:'#fff'
+
+        }]
+
+    },
+
+    options:{
+
+        responsive:true,
+
+        maintainAspectRatio:false,
+
+        plugins:{
+
+            legend:{
+
+                position:'bottom'
+
+            }
+
+        }
+
+    }
+
+});
+
+<% } %>
+
+</script>
+
+</body>
+
+</html>

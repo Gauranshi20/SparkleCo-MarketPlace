@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | SparkleCo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:linear-gradient(135deg,#2563eb,#4f46e5);
+            min-height:100vh;
+        }
+
+        .register-wrapper{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:40px;
+        }
+
+        .register-card{
+            width:100%;
+            max-width:1150px;
+            border:none;
+            overflow:hidden;
+            border-radius:24px;
+            box-shadow:0 30px 60px rgba(0,0,0,.25);
+        }
+
+        .left-side{
+            background:#2563eb;
+            color:#fff;
+            padding:60px;
+        }
+
+        .left-side h1{
+            font-size:46px;
+            font-weight:800;
+            margin-bottom:20px;
+            color:#fff;
+        }
+
+        .left-side p{
+            opacity:.92;
+            line-height:30px;
+            font-size:17px;
+        }
+
+        .feature{
+            display:flex;
+            align-items:center;
+            margin-top:22px;
+            font-size:16px;
+        }
+
+        .feature i{
+            width:34px;
+            font-size:20px;
+        }
+
+        .right-side{
+            background:#fff;
+            padding:50px;
+        }
+
+        .logo{
+            width:80px;
+            height:80px;
+            border-radius:20px;
+            background:#2563eb;
+            color:#fff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:auto;
+            margin-bottom:20px;
+            font-size:34px;
+        }
+
+        .role-card{
+            border:2px solid #e5e7eb;
+            border-radius:16px;
+            padding:18px;
+            cursor:pointer;
+            transition:.25s;
+            height:100%;
+        }
+
+        .role-card:hover{
+            border-color:#2563eb;
+            transform:translateY(-3px);
+        }
+
+        .role-card.active{
+            border-color:#2563eb;
+            background:#eff6ff;
+        }
+
+        .role-card i{
+            font-size:34px;
+            color:#2563eb;
+            margin-bottom:10px;
+        }
+
+        .password-wrapper{
+            position:relative;
+        }
+
+        .password-wrapper i{
+            position:absolute;
+            right:18px;
+            top:50%;
+            transform:translateY(-50%);
+            cursor:pointer;
+            color:#777;
+        }
+
+        .strength{
+            height:6px;
+            background:#e5e7eb;
+            border-radius:20px;
+            overflow:hidden;
+            margin-top:8px;
+        }
+
+        .strength span{
+            display:block;
+            width:0%;
+            height:100%;
+            transition:.3s;
+            background:#ef4444;
+        }
+
+        @media(max-width:991px){
+            .left-side{
+                display:none;
+            }
+
+            .right-side{
+                padding:35px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-wrapper">
+
+<div class="card register-card">
+
+<div class="row g-0">
+
+<div class="col-lg-5 left-side">
+
+<h1>SparkleCo</h1>
+
+<p>
+Join thousands of customers and professionals using SparkleCo for trusted home services.
+</p>
+
+<div class="feature">
+    <i class="fas fa-user-check"></i>
+    <span>Verified Professionals</span>
+</div>
+
+<div class="feature">
+    <i class="fas fa-calendar-check"></i>
+    <span>Instant Booking</span>
+</div>
+
+<div class="feature">
+    <i class="fas fa-shield-halved"></i>
+    <span>Secure Authentication</span>
+</div>
+
+<div class="feature">
+    <i class="fas fa-star"></i>
+    <span>Top Rated Service Providers</span>
+</div>
+
+</div>
+
+<div class="col-lg-7 right-side">
+
+<div class="logo">
+    <i class="fas fa-sparkles"></i>
+</div>
+
+<h2 class="text-center fw-bold">
+    Create Account
+</h2>
+
+<p class="text-center text-muted mb-4">
+    Start your journey with SparkleCo
+</p>
+
+<% if (error) { %>
+<div class="alert alert-danger">
+    <i class="fas fa-circle-exclamation me-2"></i>
+    <%= error %>
+</div>
+<% } %>
+
+<form action="/auth/register" method="POST" id="registerForm">
+                <% if (error) { %>
+                <div class="alert alert-danger">
+                    <i class="fas fa-circle-exclamation me-2"></i>
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/auth/register" method="POST" id="registerForm">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name</label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            name="name"
+                            required
+                            value="<%= formData ? formData.name : '' %>"
+                        >
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+
+                        <input
+                            type="email"
+                            class="form-control"
+                            name="email"
+                            required
+                            value="<%= formData ? formData.email : '' %>"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold mb-3">
+                        I want to join as
+                    </label>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <div class="role-card active" id="customerCard">
+
+                                <input
+                                    type="radio"
+                                    name="userType"
+                                    value="customer"
+                                    hidden
+                                    checked
+                                >
+
+                                <div class="text-center">
+
+                                    <i class="fas fa-user"></i>
+
+                                    <h5 class="fw-bold mt-2">
+                                        Customer
+                                    </h5>
+
+                                    <p class="text-muted small mb-0">
+                                        Book trusted professionals for home services.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="role-card" id="providerCard">
+
+                                <input
+                                    type="radio"
+                                    name="userType"
+                                    value="service_provider"
+                                    hidden
+                                >
+
+                                <div class="text-center">
+
+                                    <i class="fas fa-toolbox"></i>
+
+                                    <h5 class="fw-bold mt-2">
+                                        Service Provider
+                                    </h5>
+
+                                    <p class="text-muted small mb-0">
+                                        Offer services and grow your business.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                minlength="6"
+                                required
+                            >
+
+                            <i
+                                class="fas fa-eye"
+                                id="togglePassword"
+                            ></i>
+
+                        </div>
+
+                        <div class="strength">
+                            <span id="strengthBar"></span>
+                        </div>
+
+                        <small
+                            class="text-muted"
+                            id="strengthText"
+                        >
+                            Use at least 6 characters.
+                        </small>
+
+                    </div>
+
+                    <div
+                        class="col-md-6 mb-3"
+                        id="phoneGroup"
+                        style="display:none;"
+                    >
+
+                        <label class="form-label">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            class="form-control"
+                            id="phone"
+                            name="phone"
+                            placeholder="9876543210"
+                            value="<%= formData ? formData.phone : '' %>"
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="d-grid mt-3">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="registerBtn"
+                    >
+                        <i class="fas fa-user-plus me-2"></i>
+                        Create Account
+                    </button>
+
+                </div>
+
+                <div class="text-center mt-4">
+
+                    Already have an account?
+
+                    <a
+                        href="/auth/login"
+                        class="text-decoration-none fw-bold"
+                    >
+                        Login
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const customerCard = document.getElementById("customerCard");
+const providerCard = document.getElementById("providerCard");
+
+const customerRadio = customerCard.querySelector("input");
+const providerRadio = providerCard.querySelector("input");
+
+const phoneGroup = document.getElementById("phoneGroup");
+const phoneInput = document.getElementById("phone");
+
+function selectCustomer() {
+
+    customerCard.classList.add("active");
+    providerCard.classList.remove("active");
+
+    customerRadio.checked = true;
+    providerRadio.checked = false;
+
+    phoneGroup.style.display = "none";
+    phoneInput.required = false;
+    phoneInput.value = "";
+
+}
+
+function selectProvider() {
+
+    providerCard.classList.add("active");
+    customerCard.classList.remove("active");
+
+    providerRadio.checked = true;
+    customerRadio.checked = false;
+
+    phoneGroup.style.display = "block";
+    phoneInput.required = true;
+
+}
+
+customerCard.addEventListener("click", selectCustomer);
+providerCard.addEventListener("click", selectProvider);
+
+
+/* Restore selection after validation */
+
+const previousUserType = "<%= (formData && formData.userType) ? formData.userType : 'customer' %>";
+
+if (previousUserType === "service_provider") {
+    selectProvider();
+} else {
+    selectCustomer();
+}
+
+/* Password Toggle */
+
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", function () {
+
+    if (password.type === "password") {
+        password.type = "text";
+        this.classList.remove("fa-eye");
+        this.classList.add("fa-eye-slash");
+    } else {
+        password.type = "password";
+        this.classList.remove("fa-eye-slash");
+        this.classList.add("fa-eye");
+    }
+
+});
+
+
+/* Password Strength */
+
+const strengthBar = document.getElementById("strengthBar");
+const strengthText = document.getElementById("strengthText");
+
+password.addEventListener("input", function () {
+
+    const value = this.value;
+    let score = 0;
+
+    if (value.length >= 6) score++;
+    if (/[A-Z]/.test(value)) score++;
+    if (/[0-9]/.test(value)) score++;
+    if (/[^A-Za-z0-9]/.test(value)) score++;
+
+    switch (score) {
+
+        case 0:
+            strengthBar.style.width = "0%";
+            strengthBar.style.background = "#ef4444";
+            strengthText.textContent = "Use at least 6 characters.";
+            break;
+
+        case 1:
+            strengthBar.style.width = "25%";
+            strengthBar.style.background = "#ef4444";
+            strengthText.textContent = "Weak Password";
+            break;
+
+        case 2:
+            strengthBar.style.width = "50%";
+            strengthBar.style.background = "#f59e0b";
+            strengthText.textContent = "Medium Password";
+            break;
+
+        case 3:
+            strengthBar.style.width = "75%";
+            strengthBar.style.background = "#3b82f6";
+            strengthText.textContent = "Good Password";
+            break;
+
+        case 4:
+            strengthBar.style.width = "100%";
+            strengthBar.style.background = "#22c55e";
+            strengthText.textContent = "Strong Password";
+            break;
+
+    }
+
+});
+
+
+/* Loading Button */
+
+document.getElementById("registerForm").addEventListener("submit", function () {
+
+    const btn = document.getElementById("registerBtn");
+
+    btn.disabled = true;
+
+    btn.innerHTML =
+        "<span class='spinner-border spinner-border-sm me-2'></span>Creating Account...";
+
+});
+
+</script>
+
+</body>
+</html>
