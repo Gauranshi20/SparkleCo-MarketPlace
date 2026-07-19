@@ -1,0 +1,23 @@
+# SparkleCo Enhancements - Task List
+
+- `[x]` Professional Dashboard Experience
+  - `[x]` Enhance provider statistics and data aggregation in provider dashboard controller
+  - `[x]` Redesign provider dashboard UI with modern card grid, recent activities, and Chart.js integration
+  - `[x]` Enhance admin statistics and aggregation in admin dashboard controller
+  - `[x]` Redesign admin dashboard UI with charts and responsive overview grids
+- `[x]` Review System Improvements
+  - `[x]` Add helpful votes functionality to Review model and controllers
+  - `[x]` Implement Verified Booking Badging logic
+  - `[x]` Add Edit/Delete review features to UI and controllers
+  - `[x]` Ensure accurate ratings updates on CRUD review operations
+- `[x]` Advanced Search & Sorting
+  - `[x]` Improve query parsing for category, provider, location, price, rating, and sort options
+  - `[x]` Update service search UI with filters and sort selector
+  - `[x]` Verify and polish service list pagination
+- `[ ]` UI/UX Polish
+  - `[ ]` Implement premium style system in `style.css` (animations, buttons, skeletons, responsive layouts)
+  - `[ ]` Update main navbar, footer, and add custom 404 page
+- `[ ]` Performance & Security
+  - `[ ]` Add indexes to DB models for common filters
+  - `[ ]` Enforce strict route protection and validate duplicate bookings atomically
+- `[ ]` Final Verification & Quality Check
