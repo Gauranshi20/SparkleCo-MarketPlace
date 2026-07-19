@@ -1,222 +1,415 @@
-SparkleCo – Home Services Marketplace
+# ✨ SparkleCo – Home Services Marketplace
 
-A full-stack home service marketplace that connects customers with trusted service providers. The platform includes role-based authentication, booking management, dashboards, analytics, review system, image uploads, and AI integration.
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-22.x-339933?style=for-the-badge&logo=node.js&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Express.js-5.x-000000?style=for-the-badge&logo=express"/>
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white"/>
+  <img src="https://img.shields.io/badge/JWT-Authentication-orange?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Cloudinary-Image%20Storage-blue?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Gemini-AI-4285F4?style=for-the-badge"/>
+</p>
 
-Live Features
+<p align="center">
+A modern Full Stack Home Service Marketplace where customers can book trusted professionals and service providers can efficiently manage their business through dedicated dashboards.
+</p>
 
-✔ JWT Authentication
+---
 
-✔ Role Based Access
+# 🌟 Overview
 
-✔ Customer Dashboard
+SparkleCo is a **full-stack service marketplace** designed to connect customers with verified service providers for home services such as plumbing, cleaning, electrical work, painting, carpentry, and more.
 
-✔ Service Provider Dashboard
+The platform includes:
 
-✔ Admin Dashboard
+- 🔐 Secure Authentication
+- 📅 Booking Management
+- ⭐ Review & Rating System
+- 📊 Analytics Dashboard
+- 🖼️ Cloud Image Uploads
+- 🤖 Gemini AI Integration
+- 📱 Responsive Design
 
-✔ Service CRUD
+---
 
-✔ Cloudinary Image Upload
+# 🚀 Features
 
-✔ Booking System
+## 👥 User Roles
 
-✔ Booking Status Tracking
+### 🛍️ Customer
 
-✔ Booking Timeline
+- ✅ Register & Login
+- 🔍 Browse Services
+- 📅 Book Services
+- 📖 View Booking History
+- ❌ Cancel Bookings
+- 📞 Contact Service Provider
+- ⭐ Leave Ratings & Reviews
+- 👤 Manage Profile
 
-✔ Reviews & Ratings
+---
 
-✔ Analytics Dashboard
+### 🛠️ Service Provider
 
-✔ Revenue Charts
+- ➕ Add Services
+- ✏️ Edit Services
+- 🗑 Delete Services
+- 📷 Upload Service Images
+- 📋 Manage Bookings
+- 📍 Update Booking Status
+- 📞 View Customer Details
+- 📊 Dashboard Overview
 
-✔ Monthly Booking Charts
+---
 
-✔ Category Analytics
+### 👨‍💼 Admin
 
-✔ Gemini AI Integration
+- 👥 Manage Users
+- 🛠 Manage Services
+- 📅 Monitor Bookings
+- 📈 Analytics Dashboard
+- 💰 Revenue Overview
+- 📊 Monthly Booking Statistics
+- 📂 Category-wise Analytics
 
-✔ Responsive UI
+---
 
-User Roles
-Customer	Provider	Admin
-Browse Services	Add Services	Manage Users
-Book Services	Edit Services	Manage Services
-Cancel Booking	Accept Booking	Dashboard Analytics
-Leave Review	Update Status	Revenue Overview
-View History	Customer Details	Booking Statistics
-Booking Workflow
+# ⭐ Review & Rating System
+
+✔ One Review per Booking
+
+✔ 5-Star Rating
+
+✔ Customer Feedback
+
+✔ Helpful Votes
+
+✔ Automatic Average Rating Calculation
+
+✔ Provider Rating
+
+✔ Service Rating
+
+---
+
+# 📍 Booking Workflow
+
+```text
 Browse Service
-       │
-       ▼
+      │
+      ▼
 Book Service
-       │
-       ▼
+      │
+      ▼
 Pending
-       │
-       ▼
+      │
+      ▼
 Accepted
-       │
-       ▼
+      │
+      ▼
 Provider On The Way
-       │
-       ▼
+      │
+      ▼
 Service Started
-       │
-       ▼
+      │
+      ▼
 Completed
-       │
-       ▼
-Customer Rates Service ⭐⭐⭐⭐⭐
-Tech Stack
-Frontend
-HTML5
-CSS3
-Bootstrap 5
-EJS
-JavaScript
-Backend
-Node.js
-Express.js
-Database
-MongoDB
-Mongoose
-Authentication
-JWT
-Cookie Parser
-Cloud
-Cloudinary
-AI
-Google Gemini API
-Main Features
-Authentication
-Secure Registration
-Login
-JWT Authentication
-Protected Routes
-Role Based Access
-Customer
-Browse Services
-Search Services
-Book Services
-Cancel Bookings
-Booking History
-Call Provider
-Leave Rating
-Leave Review
-Service Provider
-Add Service
-Edit Service
-Delete Service
-Upload Images
-Manage Bookings
-Update Booking Status
-Customer Contact Details
-Admin
-Dashboard Overview
+      │
+      ▼
+⭐⭐⭐⭐⭐
+Customer Leaves Review
+```
 
-Displays
+---
 
-Total Users
-Total Providers
-Total Services
-Total Bookings
-Monthly Revenue
-Monthly Bookings
-Category Distribution
+# 🤖 AI Integration
 
-Interactive Charts powered by Chart.js
+Google Gemini AI has been integrated into the project.
 
-Reviews
-One Review Per Booking
-Five Star Rating
-Customer Comments
-Average Rating Calculation
-Helpful Votes
-AI Integration
+### Current Usage
 
-Google Gemini API has been integrated into the platform to enable AI-powered assistance and can be extended for:
+- AI-powered assistance
+- Intelligent platform support
 
-Smart service recommendations
-Customer support chatbot
-Intelligent search
-Personalized suggestions
-Project Structure
+### Future Scope
+
+- 💬 Chatbot
+- 🎯 Personalized Recommendations
+- 🔎 Smart Search
+- 📝 AI Generated Service Descriptions
+
+---
+
+# 📸 Image Management
+
+✔ Cloudinary Integration
+
+✔ Secure Uploads
+
+✔ Image Optimization
+
+✔ Automatic Image Cleanup
+
+---
+
+# 🛠 Tech Stack
+
+## 💻 Frontend
+
+- HTML5
+- CSS3
+- Bootstrap 5
+- EJS
+- JavaScript
+
+---
+
+## ⚙ Backend
+
+- Node.js
+- Express.js
+
+---
+
+## 🗄 Database
+
+- MongoDB
+- Mongoose
+
+---
+
+## 🔐 Authentication
+
+- JWT
+- Cookie Parser
+- bcryptjs
+
+---
+
+## ☁ Cloud
+
+- Cloudinary
+
+---
+
+## 🤖 AI
+
+- Google Gemini API
+
+---
+
+# 📂 Project Structure
+
+```text
 SparkleCo-MarketPlace
 │
-├── config
-├── controllers
-├── middlewares
-├── models
-├── routes
-├── public
-├── views
-│
-├── auth
-├── bookings
-├── dashboard
-├── reviews
-├── services
+├── config/
+├── controllers/
+├── middlewares/
+├── models/
+├── public/
+│   ├── css/
+│   └── uploads/
+├── routes/
+├── views/
+│   ├── auth/
+│   ├── dashboard/
+│   ├── services/
+│   ├── bookings/
+│   └── reviews/
 │
 ├── server.js
 ├── package.json
 └── README.md
-Installation
+```
 
-Clone Repository
+---
 
+# 🎯 Main Modules
+
+| Module | Status |
+|---------|--------|
+| 🔐 Authentication | ✅ |
+| 👤 User Management | ✅ |
+| 🛠 Service CRUD | ✅ |
+| 📅 Booking System | ✅ |
+| 📷 Image Upload | ✅ |
+| ⭐ Reviews | ✅ |
+| 📊 Dashboard | ✅ |
+| 📈 Analytics | ✅ |
+| 🤖 Gemini AI | ✅ |
+| 📱 Responsive Design | ✅ |
+
+---
+
+# 📊 Analytics Dashboard
+
+The Admin Dashboard provides:
+
+- 📈 Monthly Revenue
+- 👥 Total Users
+- 🛠 Total Services
+- 📅 Total Bookings
+- 📊 Monthly Bookings Chart
+- 📂 Category Distribution
+- ⭐ Review Statistics
+
+---
+
+# 📷 Screenshots
+
+> *(Add screenshots after uploading your project images.)*
+
+| Home | Dashboard |
+|------|-----------|
+| ![](screenshots/home.png) | ![](screenshots/dashboard.png) |
+
+| Services | Booking |
+|----------|---------|
+| ![](screenshots/services.png) | ![](screenshots/booking.png) |
+
+| Admin Dashboard | Reviews |
+|----------------|----------|
+| ![](screenshots/admin.png) | ![](screenshots/review.png) |
+
+---
+
+# ⚙ Installation
+
+## 1️⃣ Clone Repository
+
+```bash
 git clone https://github.com/yourusername/SparkleCo-MarketPlace.git
+```
 
-Install Dependencies
+---
 
+## 2️⃣ Navigate to Project
+
+```bash
+cd SparkleCo-MarketPlace
+```
+
+---
+
+## 3️⃣ Install Dependencies
+
+```bash
 npm install
+```
 
-Create Environment Variables
+---
 
+## 4️⃣ Create .env
+
+```env
 PORT=3000
 
-JWT_SECRET=your_secret
+JWT_SECRET=your_secret_key
 
-MONGO_URL=your_database
+MONGO_URL=your_mongodb_url
 
-CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_CLOUD_NAME=your_cloud_name
 
-CLOUDINARY_API_KEY=
+CLOUDINARY_API_KEY=your_api_key
 
-CLOUDINARY_API_SECRET=
+CLOUDINARY_API_SECRET=your_api_secret
+```
 
-Run
+---
 
+## 5️⃣ Start Server
+
+```bash
 npm start
+```
 
-Visit
+---
 
+## 6️⃣ Visit
+
+```
 http://localhost:3000
-Screenshots
+```
 
-Add screenshots like:
+---
 
-Home Page
+# 🎨 Highlights
 
-Customer Dashboard
+✨ Clean UI
 
-Provider Dashboard
+📱 Fully Responsive
 
-Admin Dashboard
+🔐 Secure Authentication
 
-Bookings
+📷 Cloudinary Integration
 
-Reviews
+🤖 Gemini AI
 
-Analytics
-Future Enhancements
-Payment Gateway
-Live Provider Tracking
-In-app Chat
-Notifications
-Email Alerts
-OTP Login
-Mobile App
+⭐ Ratings & Reviews
 
-Developed By
-Gauranshi Srivastava
+📊 Analytics Dashboard
+
+⚡ Fast Performance
+
+---
+
+# 🚀 Future Improvements
+
+- 💳 Online Payments
+- 📍 Live Provider Tracking
+- 💬 Real-Time Chat
+- 🔔 Push Notifications
+- 📧 Email Notifications
+- 📱 Mobile App
+- 🌐 Multi-language Support
+
+---
+
+# 🤝 Contributing
+
+Contributions are always welcome!
+
+1. Fork the repository
+
+2. Create your feature branch
+
+```bash
+git checkout -b feature/NewFeature
+```
+
+3. Commit changes
+
+```bash
+git commit -m "Added New Feature"
+```
+
+4. Push
+
+```bash
+git push origin feature/NewFeature
+```
+
+5. Open a Pull Request 🚀
+
+---
+
+# 👩‍💻 Developed By
+
+## **Gauranshi Srivastava**
+
+🎓 B.Tech Computer Science Engineering
+
+💻 Full Stack Developer
+
+🚀 Passionate about building scalable web applications
+
+---
+
+# ⭐ Show Your Support
+
+If you found this project useful,
+
+### 🌟 Don't forget to Star this Repository!
+
+It motivates me to build more amazing projects ❤️
